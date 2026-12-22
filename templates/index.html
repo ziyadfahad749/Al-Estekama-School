@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Teachers | Al-Estekama School{% endblock %}{% block content %}
+<h1>Teachers</h1><p>Teacher information stored in the school database.</p>
+<section class="panel"><h2>Add a teacher</h2><form action="{{ url_for('add_teacher') }}" method="post" class="teacher-form"><label>Name <input name="name" required></label><label>Department <input name="department" required></label><label>Subject <input name="subject" required></label><button type="submit">Add teacher</button></form></section>
+<section class="panel"><h2>Teacher list</h2><div class="table-wrap"><table><tr><th>ID</th><th>Name</th><th>Department</th><th>Subject</th></tr>{% for teacher in teachers %}<tr><td>{{ teacher['teacher_id'] }}</td><td>{{ teacher['name'] }}</td><td>{{ teacher['department'] }}</td><td>{{ teacher['subject'] }}</td></tr>{% endfor %}</table></div></section>{% endblock %}
